@@ -1,0 +1,8 @@
+{
+  "TabName": "Mods",
+  // Mod GUID : name in the tab. Mods that aren't listed use their own name.
+  "ModNames": {
+    "com.epicrangetime.aio": "Epics AIO",
+    "com.wtt.ecoattachmentemporium": "Eco's Attachment Emporium"
+  }
+}
