@@ -42,8 +42,6 @@ good luck finding the one handguard you wanted in that.
 
 **why are there two DLLs?** you need both. the server one builds the tab. the client one stops modded guns from vanishing out of the weapon preset list, because the game only checks its own weapon categories.
 
-**does it work?** the sorting was tested on real mod files, but the tab itself hasn't been confirmed in game yet. good luck!
-
 ## compiling
 .NET 10 SDK, and an SPT install that's been launched at least once. run this in `Server` and again in `Client`:
 
