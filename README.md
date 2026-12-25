@@ -2,7 +2,7 @@
 # DISCLAIMER: this is a vibecoded slop tarkov mod
 it adds a tab to the flea market. if it adds anything else, that's a bug, and i probably won't know why.
 
-# Why the fuck did you make this?
+# why?
 i've got over 1,100 modded items installed and they were all mixed in with the normal ones.
 good luck finding the one handguard you wanted in that.
 
