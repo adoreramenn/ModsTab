@@ -7,6 +7,8 @@ namespace ModsTab;
 
 public record ItemMod(string Guid, string Name, string Folder);
 
+public record GunInfo(string? Caliber, bool BoltAction);
+
 public record TabResult(
     Dictionary<string, string> Names,          // new category -> fixed name
     Dictionary<string, string> CopiedNames,    // new category -> game category to take the translated name from
@@ -17,6 +19,9 @@ public static class TabBuilder
 {
     private const string Weapons = "5b5f78dc86f77409407a7f8e";
     private const string WeaponParts = "5b5f71a686f77447ed5636ab";
+    private const string Shotguns = "5b5f794b86f77409407a7f92";
+    private const string MarksmanRifles = "5b5f791486f774093f2ed3be";
+    private const string BoltActionRifles = "5b5f798886f77447ed5636b5";
     private const string WeaponsIcon = "/files/handbook/icon_weapons.png";
 
     private static readonly JsonDocumentOptions Lenient = new()
@@ -68,8 +73,27 @@ public static class TabBuilder
         return found;
     }
 
+    /// <summary>
+    /// Anything that fires shotgun shells is a shotgun, and nothing else is. Mods don't always sort their guns like that.
+    /// </summary>
+    private static string SortGun(string id, string category, Func<string, GunInfo?> getGun)
+    {
+        if (getGun(id) is not { } gun)
+        {
+            return category;
+        }
+
+        bool shell = gun.Caliber is "Caliber12g" or "Caliber20g" or "Caliber23x75" or "Caliber410";
+        if (shell)
+        {
+            return Shotguns;
+        }
+
+        return category != Shotguns ? category : gun.BoltAction ? BoltActionRifles : MarksmanRifles;
+    }
+
     public static TabResult Build(HandbookBase handbook, List<(ItemMod Mod, HashSet<string> Items)> mods, string tabName,
-        IReadOnlyDictionary<string, string> english)
+        IReadOnlyDictionary<string, string> english, Func<string, GunInfo?> getGun)
     {
         var result = new TabResult([], [], [], []);
         Dictionary<string, HandbookCategory> categories = [];
@@ -98,7 +122,7 @@ public static class TabBuilder
             result.Counts[mod.Name] = items.Count;
 
             int order = 0;
-            var groups = items.GroupBy(i => i.ParentId.ToString())
+            var groups = items.GroupBy(i => SortGun(i.Id.ToString(), i.ParentId.ToString(), getGun))
                 .Select(g => (Original: categories[g.Key], Items: g.ToList(), Chain: Chain(categories[g.Key], categories)))
                 .OrderBy(g => g.Chain[^1].Id.ToString() switch { Weapons => 0, WeaponParts => 1, _ => 2 })
                 .ThenBy(g => int.TryParse(g.Original.Order, out int o) ? o : int.MaxValue)

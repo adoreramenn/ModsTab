@@ -22,7 +22,7 @@ public record ModMetadata : IModMetadata
     public string Name { get; init; } = "Mods Tab";
     public string Author { get; init; } = "ramen";
     public List<string>? Contributors { get; init; }
-    public Version Version { get; init; } = new("1.0.0");
+    public Version Version { get; init; } = new("1.0.1");
     public Range SptVersion { get; init; } = new("~5.0.0");
     public bool HasPrepatcher { get; init; } = false;
     public List<string>? Incompatibilities { get; init; }
@@ -81,7 +81,7 @@ public class ModsTab(ISptLogger<ModsTab> logger, TemplateTable templates, Locale
         }
 
         Dictionary<string, string> english = locales.Global.TryGetValue("en", out var en) && en.Value is { } text ? text : [];
-        TabResult result = TabBuilder.Build(templates.Handbook, mods, config.TabName, english);
+        TabResult result = TabBuilder.Build(templates.Handbook, mods, config.TabName, english, GetGun);
         if (result.Counts.Count == 0)
         {
             logger.Info("[Mods Tab] No installed mod adds items");
@@ -117,6 +117,13 @@ public class ModsTab(ISptLogger<ModsTab> logger, TemplateTable templates, Locale
         int unknown = addedItems.Count - result.Counts.Values.Sum();
         logger.Info($"[Mods Tab] {string.Join(", ", result.Counts.Select(c => $"{c.Key}: {c.Value} items"))}" +
             (unknown > 0 ? $". {unknown} modded items stay in their normal category, their mod is unknown" : ""));
+    }
+
+    /// <returns>Null if the item isn't a gun.</returns>
+    private GunInfo? GetGun(string id)
+    {
+        var gun = templates.Items.GetValueOrDefault(new MongoId(id))?.Properties;
+        return gun?.WeapFireType is { Count: > 0 } ? new GunInfo(gun.AmmoCaliber, gun.BoltAction ?? false) : null;
     }
 
     private ModsTabConfig ReadConfig(string file)
