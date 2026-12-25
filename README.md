@@ -46,3 +46,6 @@ good luck finding the one handguard you wanted in that.
 .NET 10 SDK, and an SPT install that's been launched at least once. run this in `Server` and again in `Client`:
 
 `dotnet build -c Release -p:SPTPath=<your SPT folder>`
+
+## license
+[GPL-3.0](LICENSE), copyright (C) 2026 adoreramenn.
