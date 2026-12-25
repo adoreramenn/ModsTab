@@ -34,7 +34,9 @@ good luck finding the one handguard you wanted in that.
 
 **did you break searching?** normal searches and linked searches should still find everything.
 
-**did you break the prices?** no. flea levels are the same too.
+**why is my shotgun not where the mod put it?** if it fires shotgun shells, it goes in shotguns. if it doesn't, it doesn't. some mods think a 12 gauge is an assault rifle.
+
+**did you break the prices?** no. flea levels are the same too, except for guns that got put in the right category.
 
 **one of my mods is missing.** if it can't tell which mod an item came from, it leaves that item where it was. mods that add their items really late while the server starts might get missed too.
 
